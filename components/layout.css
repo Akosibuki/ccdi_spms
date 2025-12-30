@@ -1,0 +1,243 @@
+/* Global Layout Styles - Used by navbar and sidebar */
+:root {
+  --primary-blue: #1e40af;
+  --primary-blue-light: #3b82f6;
+  --primary-blue-dark: #1e3a8a;
+  --success-green: #10b981;
+  --warning-amber: #f59e0b;
+  --dark-gray: #2d3748;
+  --light-gray: #cbd5e0;
+  --sidebar-width: 250px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f8f9fa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===== NAVBAR STYLES ===== */
+.navbar {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-dark) 100%);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  white-space: nowrap;
+}
+
+.navbar-text {
+  font-size: 0.95rem;
+}
+
+.btn-toggle-sidebar {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease;
+  display: none;
+}
+
+.btn-toggle-sidebar:hover {
+  transform: scale(1.1);
+}
+
+/* ===== SIDEBAR STYLES ===== */
+.sidebar {
+  background: var(--dark-gray);
+  height: calc(100vh - 60px);
+  position: fixed;
+  left: 0;
+  top: 60px;
+  width: var(--sidebar-width);
+  transition: transform 0.3s ease;
+  z-index: 999;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border-right: 1px solid #1a202c;
+}
+
+.sidebar.show {
+  transform: translateX(0);
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  margin: 0;
+}
+
+.sidebar-header {
+  padding: 15px 20px 8px 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #718096;
+}
+
+.sidebar-menu a {
+  display: block;
+  padding: 12px 20px;
+  color: var(--light-gray);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-menu a:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: white;
+  border-left-color: var(--primary-blue-light);
+}
+
+.sidebar-menu a.active {
+  background-color: var(--primary-blue);
+  color: white;
+  border-left-color: var(--primary-blue-light);
+}
+
+.sidebar-menu a i {
+  margin-right: 10px;
+  width: 20px;
+  text-align: center;
+}
+
+/* ===== MAIN CONTENT STYLES ===== */
+.main-content {
+  margin-left: var(--sidebar-width);
+  padding: 30px 20px;
+  transition: margin-left 0.3s ease;
+  min-height: calc(100vh - 60px);
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== DESKTOP LAYOUT (≥769px) ===== */
+@media (min-width: 769px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: var(--sidebar-width);
+  }
+
+  .btn-toggle-sidebar {
+    display: none;
+  }
+}
+
+/* ===== TABLET LAYOUT (481px - 768px) ===== */
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 220px;
+  }
+
+  .navbar-brand {
+    font-size: 1.2rem;
+  }
+
+  .btn-toggle-sidebar {
+    display: block;
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+    transform: translateX(-100%);
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  .sidebar-menu a {
+    padding: 10px 15px;
+    font-size: 0.95rem;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 20px 15px;
+  }
+}
+
+/* ===== MOBILE LAYOUT (≤480px) ===== */
+@media (max-width: 480px) {
+  :root {
+    --sidebar-width: 100%;
+  }
+
+  .navbar {
+    height: 56px;
+  }
+
+  .navbar-brand {
+    font-size: 1rem;
+  }
+
+  .navbar-brand i {
+    margin-right: 5px;
+  }
+
+  .btn-toggle-sidebar {
+    display: block;
+    font-size: 1.3rem;
+  }
+
+  .sidebar {
+    top: 56px;
+    width: 100%;
+    height: calc(100vh - 56px);
+  }
+
+  .sidebar-menu a {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+
+  .main-content {
+    padding: 15px 12px;
+    margin-left: 0;
+  }
+}
